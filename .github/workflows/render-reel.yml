@@ -1,0 +1,56 @@
+name: Render Reel
+
+# Makes a rough-cut MP4 from a spec in reels/*.json and sends it to your
+# Telegram Saved Messages. The video is never stored in the repo.
+on:
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: "Reel spec to render, e.g. reels/2026-11-29-trad-session.json"
+        required: true
+  push:
+    # New specs pushed on a working branch render straight away.
+    # (Not on main, so merging a branch doesn't send the same video twice.)
+    branches-ignore: [main]
+    paths: ["reels/*.json"]
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg, font and Telethon
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install telethon==1.46.0
+
+      - name: Render and send
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION: ${{ secrets.TG_SESSION }}
+          TG_CHANNEL: ${{ secrets.TG_CHANNEL }}
+          MANUAL_SPEC: ${{ inputs.spec }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$MANUAL_SPEC" ]; then
+            specs="$MANUAL_SPEC"
+          elif [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            # New branch: render specs this branch added compared with main.
+            specs=$(git diff --name-only --diff-filter=A origin/main...HEAD -- 'reels/*.json' || true)
+          else
+            specs=$(git diff --name-only --diff-filter=A "$BEFORE" HEAD -- 'reels/*.json' || true)
+          fi
+          echo "Specs: $specs"
+          for s in $specs; do
+            python scripts/render_reel.py "$s"
+          done

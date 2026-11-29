@@ -74,5 +74,9 @@ Commit it to `main`. The watcher never overwrites `transcript_fixed`, and the we
 - GitHub pauses scheduled workflows after 60 days with no activity in the repo. New clips keep it active; if you stop posting for 2 months, re-enable it from the Actions tab.
 - To reprocess everything, set `state/last_message_id.json` back to `0`.
 
-## Coming next
-- Optional automatic rough cut of a suggested Reel.
+## Rough cuts
+`.github/workflows/render-reel.yml` turns a Reel spec in `reels/*.json` into a vertical 1080x1920 MP4 with `scripts/render_reel.py`: it downloads the clips from Telegram to a temporary folder, cuts them in order, adds the on-screen text and the chosen audio, and sends the video to your Telegram **Saved Messages** with the caption. Nothing is stored. Finish it in CapCut if you like.
+
+A spec lists `cuts` (clip = Telegram message id, `start`/`end` in seconds, optional `text`), optional `audio` pieces played one after another (leave it out to keep each cut's own sound) and the `caption`. See [reels/2026-11-29-trad-session.json](reels/2026-11-29-trad-session.json).
+
+To render one: **Actions > Render Reel > Run workflow**, and give the spec's path. A rough cut takes about 2 minutes.
