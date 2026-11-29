@@ -27,8 +27,7 @@
     {
       "clip": 15,
       "start": 0.5,
-      "end": 5.0,
-      "text": "and then the music starts"
+      "end": 5.0
     },
     {
       "clip": 15,
@@ -36,7 +35,7 @@
       "end": 14.7
     }
   ],
-  "audio_note": "The first four cuts keep their own pub sound, turned down, so the live music from clip 15 starts fresh on 'and then the music starts'. Cuts 5 and 6 play clip 15's sound in sync.",
+  "audio_note": "The first four cuts keep their own pub sound, turned down; cuts 5 and 6 play clip 15's live music in sync.",
   "audio": [
     {
       "clip": 18,
