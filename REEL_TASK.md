@@ -15,7 +15,7 @@ Then work on `main` and run `git pull`.
 ## 2. Tag clips
 For each `clips/*/meta.json` where `tags` is `null`:
 - Skip it if `transcript` is `null` and the clip was posted less than 2 days ago (the hourly job hasn't transcribed it yet). Otherwise tag it.
-- Look at every frame image, and read the transcript and caption.
+- Look at every frame image, and read the transcript and caption. If `transcript_fixed` is set, Simone corrected the transcript by hand: use that text instead of `transcript.text`.
 - Transcripts come from automatic speech recognition. Treat them with care: short phrases like "Thank you for watching" on a quiet clip are usually recognition errors, and background music can show up as song lyrics. Trust the frames when they disagree.
 - Describe only what is visible or said. Don't invent places or events. Keep strings short, in English.
 - Set `tags` to exactly this shape:

@@ -16,7 +16,14 @@ Environment variables (GitHub Actions secrets):
 Optional:
   MAX_PER_RUN             max videos to process per run (default 15)
   FRAMES_PER_CLIP         preview frames per clip (default 4)
-  WHISPER_MODEL           speech-to-text model size (default "small")
+  WHISPER_MODEL           speech-to-text model (default "large-v3-turbo")
+  WHISPER_LANGUAGE        spoken language code (default "it"; empty = detect)
+
+Words listed in transcribe_prompt.txt (places, names) help the speech
+recognizer spell them right. Edit that file to add your own.
+
+To fix a transcript by hand, set "transcript_fixed" in the clip's meta.json.
+The watcher never changes it, and the weekly task uses it instead.
 
 Clips saved before transcripts existed (transcript is null) are re-downloaded
 from Telegram once and transcribed.
@@ -41,7 +48,11 @@ STATE_FILE = ROOT / "state" / "last_message_id.json"
 MAX_PER_RUN = int(os.environ.get("MAX_PER_RUN", "15"))
 FRAMES_PER_CLIP = int(os.environ.get("FRAMES_PER_CLIP", "4"))
 FRAME_WIDTH = 480
-WHISPER_MODEL = os.environ.get("WHISPER_MODEL", "small")
+WHISPER_MODEL = os.environ.get("WHISPER_MODEL") or "large-v3-turbo"
+WHISPER_LANGUAGE = os.environ.get("WHISPER_LANGUAGE", "it").strip() or None
+PROMPT_FILE = ROOT / "transcribe_prompt.txt"
+# Clips transcribed with different settings are re-transcribed once.
+TRANSCRIBER = f"{WHISPER_MODEL}/{WHISPER_LANGUAGE or 'auto'}"
 
 _whisper = None
 
@@ -137,15 +148,24 @@ def load_audio(path: Path):
 def transcribe(path: Path, has_audio: bool) -> dict:
     """Speech-to-text with faster-whisper. Returns text, language and timed segments."""
     global _whisper
+    empty = {"text": "", "language": None, "segments": [], "model": TRANSCRIBER}
     if not has_audio:
-        return {"text": "", "language": None, "segments": []}
+        return empty
     if _whisper is None:
         from faster_whisper import WhisperModel  # heavy import, only when needed
         _whisper = WhisperModel(WHISPER_MODEL, device="cpu", compute_type="int8")
     audio = load_audio(path)
     if audio.size == 0:
-        return {"text": "", "language": None, "segments": []}
-    segments, info = _whisper.transcribe(audio, vad_filter=True)
+        return empty
+    prompt = PROMPT_FILE.read_text().strip() if PROMPT_FILE.exists() else None
+    segments, info = _whisper.transcribe(
+        audio,
+        language=WHISPER_LANGUAGE,
+        initial_prompt=prompt or None,
+        beam_size=5,
+        vad_filter=True,
+        condition_on_previous_text=False,  # fewer repeated or invented lines
+    )
     segs = [
         {"start": round(s.start, 1), "end": round(s.end, 1), "text": s.text.strip()}
         for s in segments
@@ -154,6 +174,7 @@ def transcribe(path: Path, has_audio: bool) -> dict:
         "text": " ".join(s["text"] for s in segs),
         "language": info.language if segs else None,
         "segments": segs,
+        "model": TRANSCRIBER,
     }
 
 
@@ -163,11 +184,12 @@ def write_meta(clip_dir: Path, meta: dict) -> None:
 
 
 async def backfill_transcripts(client, channel, budget: int) -> int:
-    """Transcribe clips saved before transcription existed."""
+    """Transcribe clips with no transcript, or one made with older settings."""
     pending = []
     for meta_file in sorted(CLIPS_DIR.glob("*/meta.json"), key=lambda f: int(f.parent.name)):
         meta = json.loads(meta_file.read_text())
-        if meta.get("transcript") is None:
+        t = meta.get("transcript")
+        if t is None or (t.get("model") != TRANSCRIBER and not t.get("note")):
             pending.append((meta_file.parent, meta))
     done = 0
     for clip_dir, meta in pending[:budget]:
@@ -176,7 +198,7 @@ async def backfill_transcripts(client, channel, budget: int) -> int:
             meta["transcript"] = {"text": "", "language": None, "segments": [], "note": "message missing"}
         else:
             with tempfile.TemporaryDirectory() as tmp:
-                print(f"Backfilling transcript for message {msg.id} ...")
+                print(f"Re-transcribing message {msg.id} with {TRANSCRIBER} ...")
                 video_path = Path(await msg.download_media(file=tmp))
                 meta["transcript"] = transcribe(video_path, meta.get("has_audio", True))
         write_meta(clip_dir, meta)
