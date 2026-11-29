@@ -19,7 +19,7 @@
     "text": "",
     "language": null,
     "segments": [],
-    "model": "large-v3-turbo/it"
+    "model": "large-v3-turbo/it/v2"
   },
   "tags": null,
   "used_in_reel": null

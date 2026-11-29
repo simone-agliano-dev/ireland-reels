@@ -25,7 +25,7 @@
         "text": "Un gruppo di ragazzi che si mette con la bici, con le radio a Dublino."
       }
     ],
-    "model": "large-v3-turbo/it"
+    "model": "large-v3-turbo/it/v2"
   },
   "tags": null,
   "used_in_reel": null

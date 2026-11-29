@@ -25,7 +25,7 @@
         "text": "L'aeroporto di Dublino, un bel presepe, periodo prenatalizio."
       }
     ],
-    "model": "large-v3-turbo/it"
+    "model": "large-v3-turbo/it/v2"
   },
   "tags": null,
   "used_in_reel": null

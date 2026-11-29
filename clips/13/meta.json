@@ -16,16 +16,10 @@
     "frames/frame_4.jpg"
   ],
   "transcript": {
-    "text": "Natale, il presepe, il presepe.",
-    "language": "it",
-    "segments": [
-      {
-        "start": 0.9,
-        "end": 30.9,
-        "text": "Natale, il presepe, il presepe."
-      }
-    ],
-    "model": "large-v3-turbo/it"
+    "text": "",
+    "language": null,
+    "segments": [],
+    "model": "large-v3-turbo/it/v2"
   },
   "tags": null,
   "used_in_reel": null
