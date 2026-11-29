@@ -56,6 +56,16 @@ In the repo: **Settings > Secrets and variables > Actions > New repository secre
 ### 4. Test it
 Go to **Actions > Watch Telegram channel > Run workflow**. After a minute or two, new folders should appear under `clips/`.
 
+## Fixing transcripts
+Speech is transcribed with Whisper `large-v3-turbo`, set to Italian (`WHISPER_LANGUAGE` in the workflow; leave it empty to auto-detect). Words in [transcribe_prompt.txt](transcribe_prompt.txt) help it spell places and names right; add your own there.
+
+If a transcript is still wrong, open the clip's `clips/<id>/meta.json` on GitHub (the GitHub app works too), press the pencil icon, and add a line near the top:
+
+```json
+  "transcript_fixed": "L'aeroporto di Dublino, un bel presepe per il periodo natalizio.",
+```
+Commit it to `main`. The watcher never overwrites `transcript_fixed`, and the weekly task uses it instead of the automatic transcript.
+
 ## Notes
 - **Claude usage**: the weekly task counts toward your Claude plan's normal usage limits, like any other chat. No API credit is used.
 - **Privacy**: if your channel has a public username, anyone who finds it can watch the videos. To keep them private, make the channel private in Telegram and set `TG_CHANNEL` to its numeric id.

@@ -16,7 +16,14 @@ Environment variables (GitHub Actions secrets):
 Optional:
   MAX_PER_RUN             max videos to process per run (default 15)
   FRAMES_PER_CLIP         preview frames per clip (default 4)
-  WHISPER_MODEL           speech-to-text model size (default "small")
+  WHISPER_MODEL           speech-to-text model (default "large-v3-turbo")
+  WHISPER_LANGUAGE        spoken language code (default "it"; empty = detect)
+
+Words listed in transcribe_prompt.txt (places, names) help the speech
+recognizer spell them right. Edit that file to add your own.
+
+To fix a transcript by hand, set "transcript_fixed" in the clip's meta.json.
+The watcher never changes it, and the weekly task uses it instead.
 
 Clips saved before transcripts existed (transcript is null) are re-downloaded
 from Telegram once and transcribed.
@@ -41,7 +48,11 @@ STATE_FILE = ROOT / "state" / "last_message_id.json"
 MAX_PER_RUN = int(os.environ.get("MAX_PER_RUN", "15"))
 FRAMES_PER_CLIP = int(os.environ.get("FRAMES_PER_CLIP", "4"))
 FRAME_WIDTH = 480
-WHISPER_MODEL = os.environ.get("WHISPER_MODEL", "small")
+WHISPER_MODEL = os.environ.get("WHISPER_MODEL") or "large-v3-turbo"
+WHISPER_LANGUAGE = os.environ.get("WHISPER_LANGUAGE", "it").strip() or None
+PROMPT_FILE = ROOT / "transcribe_prompt.txt"
+# Clips transcribed with different settings are re-transcribed once.
+TRANSCRIBER = f"{WHISPER_MODEL}/{WHISPER_LANGUAGE or 'auto'}/v2"
 
 _whisper = None
 
@@ -134,26 +145,67 @@ def load_audio(path: Path):
     return np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
 
 
+def _words(text: str) -> list[str]:
+    import re
+    return re.findall(r"\w+", text.lower())
+
+
+# Phrases Whisper is known to invent on music or silence (learned from TV subtitles).
+KNOWN_INVENTED = (
+    "sous-titrage", "sottotitoli", "amara.org", "thank you for watching",
+    "thanks for watching", "grazie per la visione", "grazie per l'ascolto",
+    "iscriviti al canale", "untertitel",
+)
+
+
+def looks_invented(seg, text: str, prompt_words: set) -> bool:
+    """Whisper sometimes "hears" words on silence or music. Drop those segments."""
+    if any(p in text.lower() for p in KNOWN_INVENTED):
+        return True
+    if seg.no_speech_prob > 0.6 and seg.avg_logprob < -0.5:
+        return True
+    if seg.avg_logprob < -1.0 or seg.compression_ratio > 2.4:
+        return True
+    words = _words(text)
+    # Only words from the vocabulary prompt: the prompt leaking, not real speech.
+    if words and all(w in prompt_words for w in words):
+        return True
+    return False
+
+
 def transcribe(path: Path, has_audio: bool) -> dict:
     """Speech-to-text with faster-whisper. Returns text, language and timed segments."""
     global _whisper
+    empty = {"text": "", "language": None, "segments": [], "model": TRANSCRIBER}
     if not has_audio:
-        return {"text": "", "language": None, "segments": []}
+        return empty
     if _whisper is None:
         from faster_whisper import WhisperModel  # heavy import, only when needed
         _whisper = WhisperModel(WHISPER_MODEL, device="cpu", compute_type="int8")
     audio = load_audio(path)
     if audio.size == 0:
-        return {"text": "", "language": None, "segments": []}
-    segments, info = _whisper.transcribe(audio, vad_filter=True)
-    segs = [
-        {"start": round(s.start, 1), "end": round(s.end, 1), "text": s.text.strip()}
-        for s in segments
-    ]
+        return empty
+    prompt = PROMPT_FILE.read_text().strip() if PROMPT_FILE.exists() else None
+    segments, info = _whisper.transcribe(
+        audio,
+        language=WHISPER_LANGUAGE,
+        initial_prompt=prompt or None,
+        beam_size=5,
+        vad_filter=True,
+        condition_on_previous_text=False,  # fewer repeated or invented lines
+    )
+    prompt_words = set(_words(prompt or ""))
+    segs = []
+    for seg in segments:
+        text = seg.text.strip()
+        if not text or looks_invented(seg, text, prompt_words):
+            continue
+        segs.append({"start": round(seg.start, 1), "end": round(seg.end, 1), "text": text})
     return {
         "text": " ".join(s["text"] for s in segs),
         "language": info.language if segs else None,
         "segments": segs,
+        "model": TRANSCRIBER,
     }
 
 
@@ -163,11 +215,13 @@ def write_meta(clip_dir: Path, meta: dict) -> None:
 
 
 async def backfill_transcripts(client, channel, budget: int) -> int:
-    """Transcribe clips saved before transcription existed."""
+    """Transcribe clips with no transcript, or one made with older settings."""
     pending = []
-    for meta_file in sorted(CLIPS_DIR.glob("*/meta.json"), key=lambda f: int(f.parent.name)):
+    # Newest first: those matter most for the next Reel ideas.
+    for meta_file in sorted(CLIPS_DIR.glob("*/meta.json"), key=lambda f: -int(f.parent.name)):
         meta = json.loads(meta_file.read_text())
-        if meta.get("transcript") is None:
+        t = meta.get("transcript")
+        if t is None or (t.get("model") != TRANSCRIBER and not t.get("note")):
             pending.append((meta_file.parent, meta))
     done = 0
     for clip_dir, meta in pending[:budget]:
@@ -176,7 +230,7 @@ async def backfill_transcripts(client, channel, budget: int) -> int:
             meta["transcript"] = {"text": "", "language": None, "segments": [], "note": "message missing"}
         else:
             with tempfile.TemporaryDirectory() as tmp:
-                print(f"Backfilling transcript for message {msg.id} ...")
+                print(f"Re-transcribing message {msg.id} with {TRANSCRIBER} ...")
                 video_path = Path(await msg.download_media(file=tmp))
                 meta["transcript"] = transcribe(video_path, meta.get("has_audio", True))
         write_meta(clip_dir, meta)

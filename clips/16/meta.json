@@ -16,15 +16,10 @@
     "frames/frame_4.jpg"
   ],
   "transcript": {
-    "text": "Thank you very much for watching.",
-    "language": "en",
-    "segments": [
-      {
-        "start": 0.0,
-        "end": 2.0,
-        "text": "Thank you very much for watching."
-      }
-    ]
+    "text": "",
+    "language": null,
+    "segments": [],
+    "model": "large-v3-turbo/it/v2"
   },
   "tags": null,
   "used_in_reel": null
