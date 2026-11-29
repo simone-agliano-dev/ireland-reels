@@ -2,20 +2,57 @@
   "title": "A Sunday trad session at Christmas",
   "from_suggestion": "suggestions/2026-11-29.md",
   "cuts": [
-    {"clip": 18, "start": 0.0, "end": 3.5, "text": "POV: you walk into an Irish pub in December"},
-    {"clip": 3, "start": 0.5, "end": 3.5},
-    {"clip": 4, "start": 5.0, "end": 8.5},
-    {"clip": 14, "start": 10.0, "end": 13.0, "text": "fire, garlands, a pint"},
-    {"clip": 15, "start": 0.5, "end": 5.0, "text": "and then the music starts"},
-    {"clip": 15, "start": 8.5, "end": 13.5},
-    {"clip": 2, "start": 9.0, "end": 12.0}
+    {
+      "clip": 18,
+      "start": 0.0,
+      "end": 3.5,
+      "text": "POV: you walk into an Irish pub in December"
+    },
+    {
+      "clip": 3,
+      "start": 0.5,
+      "end": 3.5
+    },
+    {
+      "clip": 4,
+      "start": 5.0,
+      "end": 8.5
+    },
+    {
+      "clip": 14,
+      "start": 10.0,
+      "end": 13.0,
+      "text": "fire, garlands, a pint"
+    },
+    {
+      "clip": 15,
+      "start": 0.5,
+      "end": 5.0,
+      "text": "and then the music starts"
+    },
+    {
+      "clip": 15,
+      "start": 8.5,
+      "end": 14.7
+    }
   ],
-  "audio_note": "Only clip 15's live audio. Cuts 5 and 6 play their own sound in sync. Clip 15 is 14.7 s long, so the opening reuses part of it as a bed, and the last cut ends on the one part not used elsewhere.",
+  "audio_note": "Only clip 15's live audio. Cuts 5 and 6 play their own sound in sync and the Reel ends on the fiddle. Clip 15 is 14.7 s long, so the opening reuses part of it as a bed.",
   "audio": [
-    {"clip": 15, "start": 1.5, "end": 14.5},
-    {"clip": 15, "start": 0.5, "end": 5.0},
-    {"clip": 15, "start": 8.5, "end": 14.7},
-    {"clip": 15, "start": 5.0, "end": 6.8}
+    {
+      "clip": 15,
+      "start": 1.5,
+      "end": 14.5
+    },
+    {
+      "clip": 15,
+      "start": 0.5,
+      "end": 5.0
+    },
+    {
+      "clip": 15,
+      "start": 8.5,
+      "end": 14.7
+    }
   ],
   "caption": "Nothing back home prepared me for an Irish pub at Christmas. Fire on, garlands everywhere, and a fiddle in the corner. What's the cosiest pub you know?\n\n#ireland #dublin #lifeinireland #irishpub #tradmusic #christmasinireland #italianinireland #livemusic"
 }

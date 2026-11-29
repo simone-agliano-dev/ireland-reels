@@ -9,7 +9,7 @@ on:
         description: "Reel spec to render, e.g. reels/2026-11-29-trad-session.json"
         required: true
   push:
-    # New specs pushed on a working branch render straight away.
+    # New or changed specs pushed on a working branch render straight away.
     # (Not on main, so merging a branch doesn't send the same video twice.)
     branches-ignore: [main]
     paths: ["reels/*.json"]
@@ -46,9 +46,9 @@ jobs:
             specs="$MANUAL_SPEC"
           elif [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
             # New branch: render specs this branch added compared with main.
-            specs=$(git diff --name-only --diff-filter=A origin/main...HEAD -- 'reels/*.json' || true)
+            specs=$(git diff --name-only --diff-filter=AM origin/main...HEAD -- 'reels/*.json' || true)
           else
-            specs=$(git diff --name-only --diff-filter=A "$BEFORE" HEAD -- 'reels/*.json' || true)
+            specs=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- 'reels/*.json' || true)
           fi
           echo "Specs: $specs"
           for s in $specs; do
