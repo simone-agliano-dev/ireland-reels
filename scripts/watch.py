@@ -186,7 +186,8 @@ def write_meta(clip_dir: Path, meta: dict) -> None:
 async def backfill_transcripts(client, channel, budget: int) -> int:
     """Transcribe clips with no transcript, or one made with older settings."""
     pending = []
-    for meta_file in sorted(CLIPS_DIR.glob("*/meta.json"), key=lambda f: int(f.parent.name)):
+    # Newest first: those matter most for the next Reel ideas.
+    for meta_file in sorted(CLIPS_DIR.glob("*/meta.json"), key=lambda f: -int(f.parent.name)):
         meta = json.loads(meta_file.read_text())
         t = meta.get("transcript")
         if t is None or (t.get("model") != TRANSCRIBER and not t.get("note")):
