@@ -52,7 +52,7 @@ WHISPER_MODEL = os.environ.get("WHISPER_MODEL") or "large-v3-turbo"
 WHISPER_LANGUAGE = os.environ.get("WHISPER_LANGUAGE", "it").strip() or None
 PROMPT_FILE = ROOT / "transcribe_prompt.txt"
 # Clips transcribed with different settings are re-transcribed once.
-TRANSCRIBER = f"{WHISPER_MODEL}/{WHISPER_LANGUAGE or 'auto'}"
+TRANSCRIBER = f"{WHISPER_MODEL}/{WHISPER_LANGUAGE or 'auto'}/v2"
 
 _whisper = None
 
@@ -145,6 +145,24 @@ def load_audio(path: Path):
     return np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
 
 
+def _words(text: str) -> list[str]:
+    import re
+    return re.findall(r"\w+", text.lower())
+
+
+def looks_invented(seg, text: str, prompt_words: set) -> bool:
+    """Whisper sometimes "hears" words on silence or music. Drop those segments."""
+    if seg.no_speech_prob > 0.6 and seg.avg_logprob < -0.5:
+        return True
+    if seg.avg_logprob < -1.0 or seg.compression_ratio > 2.4:
+        return True
+    words = _words(text)
+    # Only words from the vocabulary prompt: the prompt leaking, not real speech.
+    if words and all(w in prompt_words for w in words):
+        return True
+    return False
+
+
 def transcribe(path: Path, has_audio: bool) -> dict:
     """Speech-to-text with faster-whisper. Returns text, language and timed segments."""
     global _whisper
@@ -166,10 +184,13 @@ def transcribe(path: Path, has_audio: bool) -> dict:
         vad_filter=True,
         condition_on_previous_text=False,  # fewer repeated or invented lines
     )
-    segs = [
-        {"start": round(s.start, 1), "end": round(s.end, 1), "text": s.text.strip()}
-        for s in segments
-    ]
+    prompt_words = set(_words(prompt or ""))
+    segs = []
+    for seg in segments:
+        text = seg.text.strip()
+        if not text or looks_invented(seg, text, prompt_words):
+            continue
+        segs.append({"start": round(seg.start, 1), "end": round(seg.end, 1), "text": text})
     return {
         "text": " ".join(s["text"] for s in segs),
         "language": info.language if segs else None,
