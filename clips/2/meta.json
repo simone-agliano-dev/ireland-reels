@@ -16,15 +16,10 @@
     "frames/frame_4.jpg"
   ],
   "transcript": {
-    "text": "Get a shot of Mickey Finsley, get it!",
-    "language": "en",
-    "segments": [
-      {
-        "start": 0.0,
-        "end": 6.0,
-        "text": "Get a shot of Mickey Finsley, get it!"
-      }
-    ]
+    "text": "",
+    "language": null,
+    "segments": [],
+    "model": "large-v3-turbo/it/v2"
   },
   "tags": null,
   "used_in_reel": null

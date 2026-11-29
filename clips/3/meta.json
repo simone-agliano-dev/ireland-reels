@@ -16,15 +16,16 @@
     "frames/frame_4.jpg"
   ],
   "transcript": {
-    "text": "Thank you very much!",
-    "language": "en",
+    "text": "Grazie!",
+    "language": "it",
     "segments": [
       {
         "start": 2.6,
         "end": 4.6,
-        "text": "Thank you very much!"
+        "text": "Grazie!"
       }
-    ]
+    ],
+    "model": "large-v3-turbo/it/v2"
   },
   "tags": null,
   "used_in_reel": null
