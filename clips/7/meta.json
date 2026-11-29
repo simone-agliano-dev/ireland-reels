@@ -27,6 +27,22 @@
     ],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Dark bar with a lit Christmas tree, a person walking across the wooden floor, then a close-up of the tree.",
+    "place": "bar with Christmas tree",
+    "scene": [
+      "pub",
+      "people"
+    ],
+    "topics": [
+      "christmas",
+      "nightlife"
+    ],
+    "mood": "cosy",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Very dark; middle frames underexposed. Audio 'Grazie a tutti' is likely a recognition error.",
+    "hook_score": 2
+  },
   "used_in_reel": null
 }

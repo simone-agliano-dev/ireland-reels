@@ -21,6 +21,22 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Wide shot from the back of a dark pub with musicians playing under Christmas baubles.",
+    "place": "traditional pub",
+    "scene": [
+      "pub",
+      "event"
+    ],
+    "topics": [
+      "live music",
+      "christmas"
+    ],
+    "mood": "festive",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Dark, static, audience heads block part of the view.",
+    "hook_score": 3
+  },
   "used_in_reel": null
 }

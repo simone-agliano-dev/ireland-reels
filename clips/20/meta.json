@@ -21,6 +21,21 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Upstairs whiskey bar with lit bottle shelves and dark wood, looking down at people below.",
+    "place": "whiskey bar",
+    "scene": [
+      "pub"
+    ],
+    "topics": [
+      "pub culture",
+      "nightlife"
+    ],
+    "mood": "moody",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Dark but clean.",
+    "hook_score": 3
+  },
   "used_in_reel": null
 }

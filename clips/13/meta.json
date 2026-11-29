@@ -21,6 +21,22 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Spooning mascarpone cream over ladyfingers to make tiramisù in a foil tray.",
+    "place": "home kitchen",
+    "scene": [
+      "food",
+      "home"
+    ],
+    "topics": [
+      "italian food abroad",
+      "home cooking"
+    ],
+    "mood": "cosy",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Close and a bit shaky, good light.",
+    "hook_score": 4
+  },
   "used_in_reel": null
 }

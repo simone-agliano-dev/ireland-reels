@@ -21,6 +21,22 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Dim covered outdoor terrace of a busy bar with candles and hanging plants.",
+    "place": "bar terrace",
+    "scene": [
+      "pub",
+      "people"
+    ],
+    "topics": [
+      "nightlife",
+      "weekend"
+    ],
+    "mood": "lively",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Quite dark and static.",
+    "hook_score": 2
+  },
   "used_in_reel": null
 }

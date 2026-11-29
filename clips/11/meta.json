@@ -21,6 +21,23 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Autumn trees along a footpath, yellow leaves covering the grass and parked cars behind.",
+    "place": "residential street with green",
+    "scene": [
+      "nature",
+      "street"
+    ],
+    "topics": [
+      "autumn",
+      "seasons",
+      "neighbourhood"
+    ],
+    "mood": "calm",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Steady, overcast light.",
+    "hook_score": 3
+  },
   "used_in_reel": null
 }

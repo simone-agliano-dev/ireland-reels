@@ -27,6 +27,23 @@
     ],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Walking through a packed traditional pub covered in Christmas garlands and lights.",
+    "place": "traditional pub",
+    "scene": [
+      "pub",
+      "people"
+    ],
+    "topics": [
+      "christmas",
+      "pub culture",
+      "nightlife"
+    ],
+    "mood": "festive",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Warm low light, some motion while walking. Audio 'Grazie!' is likely a recognition error.",
+    "hook_score": 4
+  },
   "used_in_reel": null
 }

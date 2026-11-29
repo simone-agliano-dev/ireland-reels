@@ -21,6 +21,23 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Camera tilts down from a ceiling full of red and silver baubles to musicians playing in the pub.",
+    "place": "traditional pub",
+    "scene": [
+      "pub",
+      "event"
+    ],
+    "topics": [
+      "live music",
+      "christmas",
+      "pub culture"
+    ],
+    "mood": "festive",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Nice reveal move, a bit dark at the end.",
+    "hook_score": 4
+  },
   "used_in_reel": null
 }

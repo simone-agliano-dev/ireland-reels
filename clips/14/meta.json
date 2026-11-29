@@ -21,6 +21,21 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Cosy pub interior with old radio, statue, Christmas garlands and a Guinness sign over an empty table.",
+    "place": "traditional pub",
+    "scene": [
+      "pub"
+    ],
+    "topics": [
+      "christmas",
+      "pub culture"
+    ],
+    "mood": "cosy",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Dim, slow pan.",
+    "hook_score": 3
+  },
   "used_in_reel": null
 }

@@ -21,6 +21,22 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Indoor gym with sled-push lanes; a woman pushes a weighted sled.",
+    "place": "gym",
+    "scene": [
+      "work",
+      "people"
+    ],
+    "topics": [
+      "fitness",
+      "day in the life"
+    ],
+    "mood": "energetic",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Clear and bright.",
+    "hook_score": 2
+  },
   "used_in_reel": null
 }

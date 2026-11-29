@@ -27,6 +27,23 @@
     ],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Nativity scene outside the terminal at Dublin Airport before Christmas.",
+    "place": "Dublin Airport",
+    "scene": [
+      "transport",
+      "event"
+    ],
+    "topics": [
+      "christmas",
+      "travel",
+      "going home"
+    ],
+    "mood": "festive",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Bright and steady.",
+    "hook_score": 3
+  },
   "used_in_reel": null
 }

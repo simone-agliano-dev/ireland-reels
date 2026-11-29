@@ -21,6 +21,24 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Live trad session in a Christmas-decorated pub: a singer with guitar and a fiddle player.",
+    "place": "traditional pub",
+    "scene": [
+      "pub",
+      "event",
+      "people"
+    ],
+    "topics": [
+      "live music",
+      "pub culture",
+      "christmas"
+    ],
+    "mood": "festive",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Good framing, warm light, heads in foreground.",
+    "hook_score": 5
+  },
   "used_in_reel": null
 }

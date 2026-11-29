@@ -21,6 +21,21 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Dark pub with Christmas baubles; mostly an accidental, blurry swing past a face.",
+    "place": "pub",
+    "scene": [
+      "pub",
+      "people"
+    ],
+    "topics": [
+      "nightlife"
+    ],
+    "mood": "lively",
+    "talking_to_camera": false,
+    "usable": false,
+    "quality_notes": "Very dark and blurry, looks accidental.",
+    "hook_score": 1
+  },
   "used_in_reel": null
 }

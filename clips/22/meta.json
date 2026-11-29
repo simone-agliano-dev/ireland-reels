@@ -27,6 +27,24 @@
     ],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "A group of cyclists with lights and music riding at night past Dublin office buildings and tram tracks.",
+    "place": "Dublin city street",
+    "scene": [
+      "street",
+      "transport",
+      "people"
+    ],
+    "topics": [
+      "cycling",
+      "nightlife",
+      "dublin life"
+    ],
+    "mood": "lively",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Some motion blur, good night lights.",
+    "hook_score": 4
+  },
   "used_in_reel": null
 }

@@ -21,6 +21,22 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Close-up of a tray of homemade focaccia with green olives and herbs.",
+    "place": "home kitchen",
+    "scene": [
+      "food",
+      "home"
+    ],
+    "topics": [
+      "italian food abroad",
+      "home cooking"
+    ],
+    "mood": "cosy",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Slight softness, good colour.",
+    "hook_score": 4
+  },
   "used_in_reel": null
 }

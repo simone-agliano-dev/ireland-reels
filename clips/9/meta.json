@@ -21,6 +21,23 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Front doorstep at night covered in fallen autumn leaves, a bike in the background.",
+    "place": "home doorstep",
+    "scene": [
+      "home",
+      "weather"
+    ],
+    "topics": [
+      "autumn",
+      "weather",
+      "day in the life"
+    ],
+    "mood": "calm",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Dark, flash-lit and slightly shaky.",
+    "hook_score": 2
+  },
   "used_in_reel": null
 }

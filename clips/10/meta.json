@@ -21,6 +21,23 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Static shot of bright yellow and red trees with leaves carpeting the grass under a grey sky.",
+    "place": "park or green by a road",
+    "scene": [
+      "nature",
+      "weather"
+    ],
+    "topics": [
+      "autumn",
+      "weather",
+      "seasons"
+    ],
+    "mood": "calm",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Steady, nice colour.",
+    "hook_score": 4
+  },
   "used_in_reel": null
 }

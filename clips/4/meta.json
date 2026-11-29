@@ -21,6 +21,23 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Pan across a pub with whiskey barrels, Christmas lights and a fireplace, ending on a live singer at a mic.",
+    "place": "traditional pub",
+    "scene": [
+      "pub",
+      "event"
+    ],
+    "topics": [
+      "christmas",
+      "live music",
+      "pub culture"
+    ],
+    "mood": "cosy",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Smooth pan, dim but readable.",
+    "hook_score": 4
+  },
   "used_in_reel": null
 }

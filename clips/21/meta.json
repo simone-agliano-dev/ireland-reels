@@ -32,6 +32,23 @@
     ],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Calendar on a screen while Simone explains in Italian that Boxing Day falls on the weekend so the bank holiday moves to Monday 28 December.",
+    "place": "home",
+    "scene": [
+      "home",
+      "work"
+    ],
+    "topics": [
+      "public holidays",
+      "work life",
+      "christmas"
+    ],
+    "mood": "funny",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Shaky screen shots; the voice carries it.",
+    "hook_score": 3
+  },
   "used_in_reel": null
 }
