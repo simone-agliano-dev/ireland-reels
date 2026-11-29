@@ -15,18 +15,7 @@
     "frames/frame_3.jpg",
     "frames/frame_4.jpg"
   ],
-  "transcript": {
-    "text": "Sous-titrage Société Radio-Canada",
-    "language": "it",
-    "segments": [
-      {
-        "start": 1.7,
-        "end": 31.7,
-        "text": "Sous-titrage Société Radio-Canada"
-      }
-    ],
-    "model": "large-v3-turbo/it/v2"
-  },
+  "transcript": null,
   "tags": null,
   "used_in_reel": null
 }

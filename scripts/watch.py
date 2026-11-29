@@ -150,8 +150,18 @@ def _words(text: str) -> list[str]:
     return re.findall(r"\w+", text.lower())
 
 
+# Phrases Whisper is known to invent on music or silence (learned from TV subtitles).
+KNOWN_INVENTED = (
+    "sous-titrage", "sottotitoli", "amara.org", "thank you for watching",
+    "thanks for watching", "grazie per la visione", "grazie per l'ascolto",
+    "iscriviti al canale", "untertitel",
+)
+
+
 def looks_invented(seg, text: str, prompt_words: set) -> bool:
     """Whisper sometimes "hears" words on silence or music. Drop those segments."""
+    if any(p in text.lower() for p in KNOWN_INVENTED):
+        return True
     if seg.no_speech_prob > 0.6 and seg.avg_logprob < -0.5:
         return True
     if seg.avg_logprob < -1.0 or seg.compression_ratio > 2.4:
