@@ -6,7 +6,7 @@ Usage:
 
 The spec lists the cuts in order (clip = Telegram message id, start/end in
 seconds of that clip, optional on-screen text) and the audio pieces, played
-one after the other. If "audio" is missing, each cut keeps its own sound.
+one after the other (optional "volume", 1.0 = as recorded). If "audio" is missing, each cut keeps its own sound.
 
 The needed clips are downloaded from Telegram to a temporary folder, cut,
 scaled to 1080x1920, joined, and the finished MP4 is sent to your Telegram
@@ -104,6 +104,7 @@ def render_audio(pieces: list[dict], paths: dict, total: float, out: Path) -> No
         chains.append(
             f"[{i}:a]atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS,"
             f"aformat=sample_rates=48000:channel_layouts=stereo,"
+            f"volume={float(p.get('volume', 1.0))},"
             f"afade=t=in:d={AUDIO_EDGE},afade=t=out:st={max(d - AUDIO_EDGE, 0):.3f}:d={AUDIO_EDGE}[a{i}]"
         )
         labels.append(f"[a{i}]")

@@ -36,12 +36,31 @@
       "end": 14.7
     }
   ],
-  "audio_note": "Only clip 15's live audio. Cuts 5 and 6 play their own sound in sync and the Reel ends on the fiddle. Clip 15 is 14.7 s long, so the opening reuses part of it as a bed.",
+  "audio_note": "The first four cuts keep their own pub sound, turned down, so the live music from clip 15 starts fresh on 'and then the music starts'. Cuts 5 and 6 play clip 15's sound in sync.",
   "audio": [
     {
-      "clip": 15,
-      "start": 1.5,
-      "end": 14.5
+      "clip": 18,
+      "start": 0.0,
+      "end": 3.5,
+      "volume": 0.5
+    },
+    {
+      "clip": 3,
+      "start": 0.5,
+      "end": 3.5,
+      "volume": 0.5
+    },
+    {
+      "clip": 4,
+      "start": 5.0,
+      "end": 8.5,
+      "volume": 0.5
+    },
+    {
+      "clip": 14,
+      "start": 10.0,
+      "end": 13.0,
+      "volume": 0.5
     },
     {
       "clip": 15,
