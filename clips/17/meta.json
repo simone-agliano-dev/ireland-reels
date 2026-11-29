@@ -18,7 +18,8 @@
   "transcript": {
     "text": "",
     "language": null,
-    "segments": []
+    "segments": [],
+    "model": "large-v3-turbo/it"
   },
   "tags": null,
   "used_in_reel": null

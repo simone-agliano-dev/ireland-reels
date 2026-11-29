@@ -16,35 +16,21 @@
     "frames/frame_4.jpg"
   ],
   "transcript": {
-    "text": "uno dei privi leggi di lavorare in Irlanda allora santo stefano acquisica una boxing day maricata e domenica 26 però l'Irlanda ti dice non è sofferto del giorno ok può soffrire il 28 infatti cercavo di inserire il giorno di ferro e pittio per il 28 non riuscivo perché in realtà è già ben colore",
+    "text": "Uno dei privilegi di lavorare in Irlanda. Allora, Santo Stefano qui si chiama Boxing Day, ma ricade domenica 26. Però l'Irlanda ti dice non hai soffritto del giorno? Ok, puoi soffrire il 28. Infatti cercavo di inserire il giorno di ferie PTO per il 28 e non riuscivo perché in realtà è già ben holiday.",
     "language": "it",
     "segments": [
       {
         "start": 0.0,
-        "end": 3.0,
-        "text": "uno dei privi leggi di lavorare in Irlanda"
+        "end": 8.6,
+        "text": "Uno dei privilegi di lavorare in Irlanda. Allora, Santo Stefano qui si chiama Boxing Day, ma ricade domenica 26."
       },
       {
-        "start": 3.0,
-        "end": 10.0,
-        "text": "allora santo stefano acquisica una boxing day maricata e domenica 26"
-      },
-      {
-        "start": 10.0,
-        "end": 15.0,
-        "text": "però l'Irlanda ti dice non è sofferto del giorno ok può soffrire il 28"
-      },
-      {
-        "start": 15.0,
-        "end": 19.0,
-        "text": "infatti cercavo di inserire il giorno di ferro e pittio"
-      },
-      {
-        "start": 19.0,
-        "end": 24.0,
-        "text": "per il 28 non riuscivo perché in realtà è già ben colore"
+        "start": 10.1,
+        "end": 22.7,
+        "text": "Però l'Irlanda ti dice non hai soffritto del giorno? Ok, puoi soffrire il 28. Infatti cercavo di inserire il giorno di ferie PTO per il 28 e non riuscivo perché in realtà è già ben holiday."
       }
-    ]
+    ],
+    "model": "large-v3-turbo/it"
   },
   "tags": null,
   "used_in_reel": null

@@ -16,15 +16,16 @@
     "frames/frame_4.jpg"
   ],
   "transcript": {
-    "text": "un gruppo di ragazzi che si mette con la bici, con le radio a duplino",
+    "text": "Un gruppo di ragazzi che si mette con la bici, con le radio a Dublino.",
     "language": "it",
     "segments": [
       {
         "start": 0.3,
         "end": 5.3,
-        "text": "un gruppo di ragazzi che si mette con la bici, con le radio a duplino"
+        "text": "Un gruppo di ragazzi che si mette con la bici, con le radio a Dublino."
       }
-    ]
+    ],
+    "model": "large-v3-turbo/it"
   },
   "tags": null,
   "used_in_reel": null
