@@ -1,0 +1,26 @@
+{
+  "message_id": 33,
+  "telegram_link": "https://t.me/simone_ireland_clips/33",
+  "posted_at": "2026-11-30T09:54:19+00:00",
+  "caption": "",
+  "duration_s": 17.1,
+  "width": 720,
+  "height": 1280,
+  "orientation": "vertical",
+  "has_audio": true,
+  "size_mb": 6.1,
+  "frames": [
+    "frames/frame_1.jpg",
+    "frames/frame_2.jpg",
+    "frames/frame_3.jpg",
+    "frames/frame_4.jpg"
+  ],
+  "transcript": {
+    "text": "",
+    "language": null,
+    "segments": [],
+    "model": "large-v3-turbo/it/v2"
+  },
+  "tags": null,
+  "used_in_reel": null
+}
