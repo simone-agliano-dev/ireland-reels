@@ -1,0 +1,76 @@
+{
+  "title": "A Sunday trad session at Christmas",
+  "from_suggestion": "suggestions/2026-11-29.md",
+  "cuts": [
+    {
+      "clip": 18,
+      "start": 0.0,
+      "end": 3.5,
+      "text": "POV: you walk into an Irish pub in December"
+    },
+    {
+      "clip": 3,
+      "start": 0.5,
+      "end": 3.5
+    },
+    {
+      "clip": 4,
+      "start": 5.0,
+      "end": 8.5
+    },
+    {
+      "clip": 14,
+      "start": 10.0,
+      "end": 13.0,
+      "text": "fire, garlands, a pint"
+    },
+    {
+      "clip": 15,
+      "start": 0.5,
+      "end": 5.0
+    },
+    {
+      "clip": 15,
+      "start": 8.5,
+      "end": 14.7
+    }
+  ],
+  "audio_note": "The first four cuts keep their own pub sound, turned down; cuts 5 and 6 play clip 15's live music in sync.",
+  "audio": [
+    {
+      "clip": 18,
+      "start": 0.0,
+      "end": 3.5,
+      "volume": 0.5
+    },
+    {
+      "clip": 3,
+      "start": 0.5,
+      "end": 3.5,
+      "volume": 0.5
+    },
+    {
+      "clip": 4,
+      "start": 5.0,
+      "end": 8.5,
+      "volume": 0.5
+    },
+    {
+      "clip": 14,
+      "start": 10.0,
+      "end": 13.0,
+      "volume": 0.5
+    },
+    {
+      "clip": 15,
+      "start": 0.5,
+      "end": 5.0
+    },
+    {
+      "clip": 15,
+      "start": 8.5,
+      "end": 14.7
+    }
+  ],
+  "caption": "Nothing back home prepared me for an Irish pub at Christmas. Fire on, garlands everywhere, and a fiddle in the corner. What's the cosiest pub you know?\n\n#ireland #dublin #lifeinireland #irishpub #tradmusic #christmasinireland #italianinireland #livemusic"
+}
