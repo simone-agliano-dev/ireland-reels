@@ -21,6 +21,21 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Another American football play from the upper stand.",
+    "place": "stadium",
+    "scene": [
+      "event"
+    ],
+    "topics": [
+      "sport",
+      "events"
+    ],
+    "mood": "energetic",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Repetitive with 38-40.",
+    "hook_score": 2
+  },
   "used_in_reel": null
 }

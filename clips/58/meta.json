@@ -21,6 +21,23 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Walking in flip-flops through a sandy path between dune grass towards the sea.",
+    "place": "beach dunes",
+    "scene": [
+      "coast",
+      "nature"
+    ],
+    "topics": [
+      "beaches",
+      "summer",
+      "day in the life"
+    ],
+    "mood": "excited",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Some shake while walking.",
+    "hook_score": 4
+  },
   "used_in_reel": null
 }

@@ -21,6 +21,22 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "View from a moving bus along a leafy suburban road with a bus lane marked 'LÁNA BUS'.",
+    "place": "Dublin suburb road",
+    "scene": [
+      "transport",
+      "street"
+    ],
+    "topics": [
+      "getting around",
+      "Irish language"
+    ],
+    "mood": "sunny",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Steady, some reflections.",
+    "hook_score": 3
+  },
   "used_in_reel": null
 }

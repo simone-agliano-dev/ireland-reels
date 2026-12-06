@@ -21,6 +21,22 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Static shot of an empty sandy beach under an overcast sky.",
+    "place": "beach",
+    "scene": [
+      "coast",
+      "nature"
+    ],
+    "topics": [
+      "beaches",
+      "weather"
+    ],
+    "mood": "calm",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Static, little movement.",
+    "hook_score": 2
+  },
   "used_in_reel": null
 }

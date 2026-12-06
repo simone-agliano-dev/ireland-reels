@@ -21,6 +21,23 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Looking down from a window at marching bands and crowds filling the parade route.",
+    "place": "Dublin city street, from above",
+    "scene": [
+      "event",
+      "people",
+      "street"
+    ],
+    "topics": [
+      "St Patrick's Day",
+      "festivals"
+    ],
+    "mood": "epic",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Good high angle.",
+    "hook_score": 4
+  },
   "used_in_reel": null
 }

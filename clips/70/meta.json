@@ -21,6 +21,21 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Walking along a residential street of semi-detached houses under a grey sky.",
+    "place": "residential street",
+    "scene": [
+      "street"
+    ],
+    "topics": [
+      "neighbourhood",
+      "day in the life"
+    ],
+    "mood": "ordinary",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Shaky walking shot.",
+    "hook_score": 2
+  },
   "used_in_reel": null
 }

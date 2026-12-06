@@ -21,6 +21,21 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Slow pan across a large green park field under a blue sky with clouds.",
+    "place": "park",
+    "scene": [
+      "nature"
+    ],
+    "topics": [
+      "parks",
+      "summer"
+    ],
+    "mood": "calm",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Steady but little happens.",
+    "hook_score": 2
+  },
   "used_in_reel": null
 }

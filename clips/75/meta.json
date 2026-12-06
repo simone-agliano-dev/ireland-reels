@@ -21,6 +21,23 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "A giant puppet of a man is wheeled past the crowd during a parade.",
+    "place": "Dublin city street",
+    "scene": [
+      "event",
+      "people",
+      "street"
+    ],
+    "topics": [
+      "St Patrick's Day",
+      "festivals"
+    ],
+    "mood": "wow",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Sun flare in the middle.",
+    "hook_score": 5
+  },
   "used_in_reel": null
 }

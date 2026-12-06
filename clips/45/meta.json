@@ -21,6 +21,24 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "An already edited montage with Italian subtitles: a park, a sea walk, a swan on a lake and a vintage car ('Benvenuto in Irlanda').",
+    "place": "Dublin area, various",
+    "scene": [
+      "nature",
+      "coast",
+      "street"
+    ],
+    "topics": [
+      "moving to Ireland",
+      "nature",
+      "day in the life"
+    ],
+    "mood": "dreamy",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Finished edit with burned-in text; reuse only as a whole.",
+    "hook_score": 3
+  },
   "used_in_reel": null
 }

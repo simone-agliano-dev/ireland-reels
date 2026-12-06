@@ -27,6 +27,24 @@
     ],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "A St Patrick's Day party indoors with Guinness cans, shamrock tablecloth, tricolour bunting and friends; someone says 'Grazie a tutti'.",
+    "place": "home or office party room",
+    "scene": [
+      "home",
+      "people",
+      "food"
+    ],
+    "topics": [
+      "St Patrick's Day",
+      "friends",
+      "expat life"
+    ],
+    "mood": "fun",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Quick pans, bright.",
+    "hook_score": 3
+  },
   "used_in_reel": null
 }

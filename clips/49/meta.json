@@ -21,6 +21,23 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Calm sea at sunset, panning to a harbour pier with a statue.",
+    "place": "harbour pier",
+    "scene": [
+      "coast",
+      "nature"
+    ],
+    "topics": [
+      "sea",
+      "evening",
+      "summer"
+    ],
+    "mood": "calm",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Smooth pan, soft light.",
+    "hook_score": 3
+  },
   "used_in_reel": null
 }

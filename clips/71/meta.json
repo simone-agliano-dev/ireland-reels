@@ -21,6 +21,22 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "A walk through a small park with daffodils, bare trees and houses behind.",
+    "place": "park",
+    "scene": [
+      "nature",
+      "street"
+    ],
+    "topics": [
+      "spring",
+      "neighbourhood"
+    ],
+    "mood": "fresh",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Shaky walking shot, long.",
+    "hook_score": 2
+  },
   "used_in_reel": null
 }

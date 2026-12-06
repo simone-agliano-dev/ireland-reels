@@ -27,6 +27,22 @@
     ],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Heavy rain pours onto a suburban street and green verge while the sky is still bright.",
+    "place": "suburban street",
+    "scene": [
+      "street",
+      "weather"
+    ],
+    "topics": [
+      "weather",
+      "rain"
+    ],
+    "mood": "dramatic",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Steady; transcript is likely misheard background speech.",
+    "hook_score": 4
+  },
   "used_in_reel": null
 }

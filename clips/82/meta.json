@@ -21,6 +21,20 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "A quiet Georgian street with a planter and people walking past.",
+    "place": "Dublin city centre street",
+    "scene": [
+      "street"
+    ],
+    "topics": [
+      "Dublin views"
+    ],
+    "mood": "calm",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Static.",
+    "hook_score": 2
+  },
   "used_in_reel": null
 }

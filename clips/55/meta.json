@@ -21,6 +21,22 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Camera tilts up from the sand to a wide beach lined with dunes and trees.",
+    "place": "beach",
+    "scene": [
+      "coast",
+      "nature"
+    ],
+    "topics": [
+      "beaches",
+      "summer"
+    ],
+    "mood": "calm",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "OK.",
+    "hook_score": 2
+  },
   "used_in_reel": null
 }

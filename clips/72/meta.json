@@ -21,6 +21,21 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Walking past bare trees and a pitch with goalposts in a park; ends blurry.",
+    "place": "park",
+    "scene": [
+      "nature"
+    ],
+    "topics": [
+      "parks",
+      "spring"
+    ],
+    "mood": "quiet",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Shaky, last part blurred.",
+    "hook_score": 1
+  },
   "used_in_reel": null
 }

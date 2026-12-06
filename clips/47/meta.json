@@ -27,6 +27,23 @@
     ],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "A seal pops its head out of the calm sea near yellow rocks; Simone jokes in Italian it is playing H2O and can't touch the water.",
+    "place": "coast",
+    "scene": [
+      "coast",
+      "nature"
+    ],
+    "topics": [
+      "wildlife",
+      "sea",
+      "summer"
+    ],
+    "mood": "funny",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Seal small in frame, steady.",
+    "hook_score": 4
+  },
   "used_in_reel": null
 }

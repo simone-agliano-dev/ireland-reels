@@ -21,6 +21,21 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "A white egret stands in a rocky stream under overhanging green plants.",
+    "place": "river",
+    "scene": [
+      "nature"
+    ],
+    "topics": [
+      "wildlife",
+      "nature"
+    ],
+    "mood": "peaceful",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Steady, clear.",
+    "hook_score": 4
+  },
   "used_in_reel": null
 }

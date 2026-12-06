@@ -21,6 +21,21 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Wide view from the upper stand of a stadium as teams gather on the field before an American football game.",
+    "place": "stadium",
+    "scene": [
+      "event"
+    ],
+    "topics": [
+      "sport",
+      "events"
+    ],
+    "mood": "excited",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Steady wide shot.",
+    "hook_score": 3
+  },
   "used_in_reel": null
 }

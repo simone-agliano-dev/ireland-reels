@@ -21,6 +21,22 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "A bare foot walks over shells on the sand, then the view tilts up to the sea.",
+    "place": "beach",
+    "scene": [
+      "coast",
+      "nature"
+    ],
+    "topics": [
+      "beaches",
+      "summer"
+    ],
+    "mood": "relaxed",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Fine, slightly shaky.",
+    "hook_score": 3
+  },
   "used_in_reel": null
 }

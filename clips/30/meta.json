@@ -27,6 +27,23 @@
     ],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "A stilt walker with glowing hoops moves along a packed street at night as people film; someone asks 'Can I try?'.",
+    "place": "Dublin Georgian street at night",
+    "scene": [
+      "event",
+      "people",
+      "street"
+    ],
+    "topics": [
+      "festivals",
+      "night out"
+    ],
+    "mood": "festive",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Steady, good street-light composition.",
+    "hook_score": 4
+  },
   "used_in_reel": null
 }

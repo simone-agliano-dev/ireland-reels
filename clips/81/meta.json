@@ -21,6 +21,23 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "A fire performer spins flaming poi in front of a lit shop window at dusk.",
+    "place": "Dublin city centre street",
+    "scene": [
+      "street",
+      "event",
+      "people"
+    ],
+    "topics": [
+      "street performers",
+      "night out"
+    ],
+    "mood": "exciting",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Steady, good light.",
+    "hook_score": 5
+  },
   "used_in_reel": null
 }

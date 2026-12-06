@@ -21,6 +21,23 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Cyclists ride around a track at sunset, seen through a fence.",
+    "place": "cycling track",
+    "scene": [
+      "people",
+      "nature"
+    ],
+    "topics": [
+      "sport",
+      "cycling",
+      "evening"
+    ],
+    "mood": "golden",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Fence in front, colour shifts.",
+    "hook_score": 3
+  },
   "used_in_reel": null
 }

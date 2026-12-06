@@ -21,6 +21,23 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Waves wash over the sand at someone's feet, then the camera rises to a long beach with people paddling.",
+    "place": "beach",
+    "scene": [
+      "coast",
+      "nature"
+    ],
+    "topics": [
+      "beaches",
+      "summer",
+      "sea"
+    ],
+    "mood": "refreshing",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Good, a bit shaky.",
+    "hook_score": 3
+  },
   "used_in_reel": null
 }

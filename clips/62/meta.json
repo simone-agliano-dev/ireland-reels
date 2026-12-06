@@ -21,6 +21,22 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "A vintage cream convertible drives past and turns by a granite church on a sunny day.",
+    "place": "street by a church",
+    "scene": [
+      "street",
+      "transport"
+    ],
+    "topics": [
+      "day in the life",
+      "sunny days"
+    ],
+    "mood": "charming",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Good tracking shot.",
+    "hook_score": 3
+  },
   "used_in_reel": null
 }

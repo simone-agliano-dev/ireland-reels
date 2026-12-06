@@ -21,6 +21,23 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Two young musicians play banjo and guitar in Bill Aherne's backroom seisiún pub.",
+    "place": "pub",
+    "scene": [
+      "pub",
+      "people"
+    ],
+    "topics": [
+      "trad music",
+      "pubs",
+      "night out"
+    ],
+    "mood": "cosy",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Steady, warm but dim light.",
+    "hook_score": 4
+  },
   "used_in_reel": null
 }

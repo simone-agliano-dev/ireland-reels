@@ -21,6 +21,23 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "A smoky street lit blue at night, with a large puppet figure above a crowd of spectators.",
+    "place": "Dublin Georgian street at night",
+    "scene": [
+      "event",
+      "street",
+      "people"
+    ],
+    "topics": [
+      "festivals",
+      "night out"
+    ],
+    "mood": "atmospheric",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Dark, heads in the foreground.",
+    "hook_score": 3
+  },
   "used_in_reel": null
 }

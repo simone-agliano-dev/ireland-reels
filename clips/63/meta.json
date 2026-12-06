@@ -21,6 +21,24 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "A live band plays on a terrace hung with red and green lanterns as a crowd in straw hats dances.",
+    "place": "outdoor bar terrace",
+    "scene": [
+      "event",
+      "people",
+      "pub"
+    ],
+    "topics": [
+      "festivals",
+      "night out",
+      "music"
+    ],
+    "mood": "festive",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Bright, busy, some sky glare.",
+    "hook_score": 4
+  },
   "used_in_reel": null
 }

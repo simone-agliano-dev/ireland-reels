@@ -21,6 +21,24 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Drummers in wolf masks and fur costumes march past a crowd filming on their phones.",
+    "place": "Dublin Georgian street at night",
+    "scene": [
+      "event",
+      "people",
+      "street"
+    ],
+    "topics": [
+      "festivals",
+      "music",
+      "culture"
+    ],
+    "mood": "wild",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Dark but the wolf masks read well up close.",
+    "hook_score": 5
+  },
   "used_in_reel": null
 }

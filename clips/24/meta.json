@@ -21,6 +21,21 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Walking at night along a pavement covered in fallen autumn leaves.",
+    "place": "residential street at night",
+    "scene": [
+      "street"
+    ],
+    "topics": [
+      "autumn",
+      "night walk"
+    ],
+    "mood": "quiet",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Very shaky, dark and blurry walking shot.",
+    "hook_score": 1
+  },
   "used_in_reel": null
 }

@@ -21,6 +21,22 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "View from a bus window crossing a canal bridge by a pub in Portobello, with a green bus ahead.",
+    "place": "Portobello, Dublin",
+    "scene": [
+      "transport",
+      "street"
+    ],
+    "topics": [
+      "getting around",
+      "Dublin views"
+    ],
+    "mood": "sunny",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Window reflections at the end.",
+    "hook_score": 3
+  },
   "used_in_reel": null
 }

@@ -21,6 +21,24 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Trumpet players in long gold coats perform on a parade float at night.",
+    "place": "Dublin Georgian street at night",
+    "scene": [
+      "event",
+      "people",
+      "street"
+    ],
+    "topics": [
+      "festivals",
+      "music",
+      "culture"
+    ],
+    "mood": "festive",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Slightly dark at the start, clear from the middle.",
+    "hook_score": 4
+  },
   "used_in_reel": null
 }

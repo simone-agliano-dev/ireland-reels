@@ -21,6 +21,23 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Colourful parade dancers pass a construction site, spectators in leprechaun hats in front.",
+    "place": "Dublin city street",
+    "scene": [
+      "event",
+      "people",
+      "street"
+    ],
+    "topics": [
+      "St Patrick's Day",
+      "festivals"
+    ],
+    "mood": "festive",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Strong sun flare.",
+    "hook_score": 3
+  },
   "used_in_reel": null
 }

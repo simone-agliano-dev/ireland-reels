@@ -27,6 +27,23 @@
     ],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "The seal swims in calm water near yellow rocks while Simone jokes in Italian about it fetching a photo to take home to Padova.",
+    "place": "coast",
+    "scene": [
+      "coast",
+      "nature"
+    ],
+    "topics": [
+      "wildlife",
+      "sea",
+      "summer"
+    ],
+    "mood": "playful",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Seal small in frame.",
+    "hook_score": 3
+  },
   "used_in_reel": null
 }

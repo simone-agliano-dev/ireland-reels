@@ -21,6 +21,22 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "The Ha'penny Bridge over the River Liffey with colourful buildings on a sunny day.",
+    "place": "Dublin, Ha'penny Bridge",
+    "scene": [
+      "street",
+      "nature"
+    ],
+    "topics": [
+      "Dublin views",
+      "sunny days"
+    ],
+    "mood": "bright",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Steady, blue sky.",
+    "hook_score": 4
+  },
   "used_in_reel": null
 }

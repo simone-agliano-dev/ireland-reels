@@ -21,6 +21,22 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "A bar with bottle shelves and a high wooden roof, then a crowded hall of people with drinks.",
+    "place": "bar",
+    "scene": [
+      "pub",
+      "people"
+    ],
+    "topics": [
+      "night out",
+      "pubs"
+    ],
+    "mood": "lively",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Quick pans.",
+    "hook_score": 2
+  },
   "used_in_reel": null
 }

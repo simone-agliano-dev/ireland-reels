@@ -21,6 +21,22 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Cheerleaders on the sideline, then the teams and the scoreboard of the stadium.",
+    "place": "stadium",
+    "scene": [
+      "event",
+      "people"
+    ],
+    "topics": [
+      "sport",
+      "events"
+    ],
+    "mood": "lively",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Pans between subjects.",
+    "hook_score": 2
+  },
   "used_in_reel": null
 }

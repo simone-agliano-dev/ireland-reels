@@ -21,6 +21,24 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "A long wide beach with dunes and scattered beachgoers on a cloudy summer day.",
+    "place": "beach",
+    "scene": [
+      "coast",
+      "nature",
+      "people"
+    ],
+    "topics": [
+      "beaches",
+      "summer",
+      "weather"
+    ],
+    "mood": "relaxed",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Steady pan.",
+    "hook_score": 2
+  },
   "used_in_reel": null
 }

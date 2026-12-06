@@ -21,6 +21,24 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "A parade float dressed as a vintage terrace with lamps and performers in gold costumes passes Georgian houses at night.",
+    "place": "Dublin Georgian street at night",
+    "scene": [
+      "street",
+      "event",
+      "people"
+    ],
+    "topics": [
+      "festivals",
+      "night out",
+      "culture"
+    ],
+    "mood": "magical",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Night shot, some noise; good colours.",
+    "hook_score": 3
+  },
   "used_in_reel": null
 }

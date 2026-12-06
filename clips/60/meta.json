@@ -21,6 +21,22 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "A team training on a pitch seen through trees in a park.",
+    "place": "park",
+    "scene": [
+      "nature",
+      "people"
+    ],
+    "topics": [
+      "parks",
+      "sport"
+    ],
+    "mood": "calm",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Static, far away.",
+    "hook_score": 2
+  },
   "used_in_reel": null
 }

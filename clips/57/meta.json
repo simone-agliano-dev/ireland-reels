@@ -21,6 +21,23 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "A busy summer beach with colourful striped windbreaks and people swimming.",
+    "place": "beach",
+    "scene": [
+      "coast",
+      "people"
+    ],
+    "topics": [
+      "beaches",
+      "summer",
+      "weather"
+    ],
+    "mood": "sunny",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Pans, good colours.",
+    "hook_score": 3
+  },
   "used_in_reel": null
 }

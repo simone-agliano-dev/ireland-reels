@@ -21,6 +21,24 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "A crowded pub with a stained-glass ceiling and tricolour balloons, fans in Ireland jerseys cheering.",
+    "place": "pub",
+    "scene": [
+      "pub",
+      "people",
+      "event"
+    ],
+    "topics": [
+      "pubs",
+      "sport",
+      "St Patrick's Day"
+    ],
+    "mood": "electric",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Dim, bright window behind.",
+    "hook_score": 4
+  },
   "used_in_reel": null
 }

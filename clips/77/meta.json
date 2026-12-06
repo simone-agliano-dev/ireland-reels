@@ -21,6 +21,23 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Stilt walkers and a float with a tree pass along the parade route.",
+    "place": "Dublin city street",
+    "scene": [
+      "event",
+      "people",
+      "street"
+    ],
+    "topics": [
+      "St Patrick's Day",
+      "festivals"
+    ],
+    "mood": "festive",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Pans, heads in front.",
+    "hook_score": 3
+  },
   "used_in_reel": null
 }
