@@ -22,16 +22,17 @@
     "model": "large-v3-turbo/it/v2"
   },
   "tags": {
-    "summary": "A smoky street lit blue at night, with a large puppet figure above a crowd of spectators.",
-    "place": "Dublin Georgian street at night",
+    "summary": "A smoky street lit blue at night during the Halloween parade, with a large puppet figure above a crowd of spectators.",
+    "place": "Dublin Georgian street at night, Halloween parade",
     "scene": [
       "event",
       "street",
       "people"
     ],
     "topics": [
-      "festivals",
-      "night out"
+      "Halloween",
+      "night out",
+      "festivals"
     ],
     "mood": "atmospheric",
     "talking_to_camera": false,

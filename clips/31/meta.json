@@ -22,16 +22,17 @@
     "model": "large-v3-turbo/it/v2"
   },
   "tags": {
-    "summary": "A dense crowd watches a smoky, red-lit procession down a long street with a church spire behind.",
-    "place": "Dublin city street at night",
+    "summary": "A dense crowd watches a smoky, red-lit procession down a long street with a church spire behind (Halloween parade).",
+    "place": "Dublin city street at night, Halloween parade",
     "scene": [
       "event",
       "people",
       "street"
     ],
     "topics": [
-      "festivals",
-      "crowds"
+      "Halloween",
+      "crowds",
+      "festivals"
     ],
     "mood": "atmospheric",
     "talking_to_camera": false,

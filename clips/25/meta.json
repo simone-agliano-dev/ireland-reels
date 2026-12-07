@@ -22,17 +22,18 @@
     "model": "large-v3-turbo/it/v2"
   },
   "tags": {
-    "summary": "A parade float dressed as a vintage terrace with lamps and performers in gold costumes passes Georgian houses at night.",
-    "place": "Dublin Georgian street at night",
+    "summary": "A parade float dressed as a vintage terrace with lamps and performers in gold costumes passes Georgian houses at night during the Halloween parade.",
+    "place": "Dublin Georgian street at night, Halloween parade",
     "scene": [
       "street",
       "event",
       "people"
     ],
     "topics": [
-      "festivals",
+      "Halloween",
       "night out",
-      "culture"
+      "culture",
+      "festivals"
     ],
     "mood": "magical",
     "talking_to_camera": false,

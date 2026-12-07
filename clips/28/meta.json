@@ -22,17 +22,18 @@
     "model": "large-v3-turbo/it/v2"
   },
   "tags": {
-    "summary": "Drummers in wolf masks and fur costumes march past a crowd filming on their phones.",
-    "place": "Dublin Georgian street at night",
+    "summary": "Drummers in wolf masks and fur costumes march past a crowd filming on their phones (Halloween parade).",
+    "place": "Dublin Georgian street at night, Halloween parade",
     "scene": [
       "event",
       "people",
       "street"
     ],
     "topics": [
-      "festivals",
+      "Halloween",
       "music",
-      "culture"
+      "culture",
+      "festivals"
     ],
     "mood": "wild",
     "talking_to_camera": false,

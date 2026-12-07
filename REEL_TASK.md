@@ -4,6 +4,10 @@ A scheduled Claude task runs these steps once a week. It uses Simone's Claude su
 
 Simone makes Instagram Reels about their life living in Ireland. Raw clips come from a Telegram channel. The hourly GitHub job saves, for each clip, `clips/<message_id>/meta.json` (length, orientation, caption, speech transcript with timestamps, Telegram link) and 4 evenly spaced preview frames in `clips/<message_id>/frames/`.
 
+## Context from Simone
+- `posted_at` is when a clip reached Telegram, not when it was filmed. Many clips are from earlier in the year. When a clip clearly belongs to a season or holiday, frame the idea as a throwback or say when to post it.
+- Clips 25 to 33 are the Halloween night parade in Dublin (wolf drummers, gold trumpet float, straw costumes). Tag and describe that event as Halloween.
+
 ## 1. Get the latest clips
 GitHub's hourly schedule often skips runs, so first make sure every clip from Telegram has been pulled in:
 1. Start the watcher: `gh api -X POST repos/simone-agliano-dev/ireland-reels/actions/workflows/watch-telegram.yml/dispatches -f ref=main`.

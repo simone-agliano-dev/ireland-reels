@@ -28,16 +28,17 @@
     "model": "large-v3-turbo/it/v2"
   },
   "tags": {
-    "summary": "A crowd in the dark watches red and blue lights at the end of a street.",
-    "place": "Dublin city street at night",
+    "summary": "A crowd in the dark watches red and blue lights at the end of a street (Halloween parade).",
+    "place": "Dublin city street at night, Halloween parade",
     "scene": [
       "event",
       "people",
       "street"
     ],
     "topics": [
-      "festivals",
-      "crowds"
+      "Halloween",
+      "crowds",
+      "festivals"
     ],
     "mood": "atmospheric",
     "talking_to_camera": false,

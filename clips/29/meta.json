@@ -28,16 +28,17 @@
     "model": "large-v3-turbo/it/v2"
   },
   "tags": {
-    "summary": "Dancers with pink feathered headdresses perform in a lit-up street crowd; someone laughs.",
-    "place": "Dublin Georgian street at night",
+    "summary": "Dancers with pink feathered headdresses perform in a lit-up street crowd; someone laughs (Halloween parade).",
+    "place": "Dublin Georgian street at night, Halloween parade",
     "scene": [
       "event",
       "people",
       "street"
     ],
     "topics": [
-      "festivals",
-      "night out"
+      "Halloween",
+      "night out",
+      "festivals"
     ],
     "mood": "joyful",
     "talking_to_camera": false,

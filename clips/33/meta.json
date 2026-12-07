@@ -22,17 +22,18 @@
     "model": "large-v3-turbo/it/v2"
   },
   "tags": {
-    "summary": "Performers in tall straw costumes dance outside a shopfront with a green-lit tent at night.",
-    "place": "town street at night",
+    "summary": "Performers in tall straw costumes dance outside a shopfront with a green-lit tent at night during the Halloween parade.",
+    "place": "town street at night, Halloween parade",
     "scene": [
       "event",
       "people",
       "street"
     ],
     "topics": [
-      "festivals",
+      "Halloween",
       "traditions",
-      "culture"
+      "culture",
+      "festivals"
     ],
     "mood": "mysterious",
     "talking_to_camera": false,
