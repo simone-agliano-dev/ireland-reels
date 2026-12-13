@@ -66,6 +66,17 @@ If a transcript is still wrong, open the clip's `clips/<id>/meta.json` on GitHub
 ```
 Commit it to `main`. The watcher never overwrites `transcript_fixed`, and the weekly task uses it instead of the automatic transcript.
 
+## Cleaning your voiceover
+Record your voiceover as a **voice message in Telegram "Saved Messages"** (hold the microphone button), or send an audio file there. A cleaned copy comes back in Saved Messages, as a reply to your recording, as an `.m4a` file you can save and import into CapCut.
+
+It runs as the first step of every hourly "Watch Telegram channel" run. For the result right away, run **Actions > Clean voiceover recordings > Run workflow** (the GitHub app works too); it takes about a minute.
+
+`scripts/clean_voice.py` keeps your real voice. It only removes rumble and background noise (RNNoise, a small free speech denoiser built into ffmpeg, mixed at 85% so the voice stays natural), softens muddiness and harsh "s" sounds, evens out loud and quiet words, trims silence at the start, shortens pauses longer than 1 s to 0.6 s, and sets the loudness to -16 LUFS, the usual level for Reels. Nothing is stored: only the id of the last handled message, in `state/voice_last_id.json`.
+
+To tune it, set these in the workflow's `env`: `VOICE_DENOISE_MIX` (default `0.85`; lower sounds more natural but keeps more noise) and `VOICE_KEEP_PAUSES: "1"` to keep pauses as recorded. To test on your computer: `python scripts/clean_voice.py in.ogg out.m4a` (needs ffmpeg).
+
+Every new voice message or audio file in Saved Messages gets cleaned, including ones you forward there.
+
 ## Notes
 - **Claude usage**: the weekly task counts toward your Claude plan's normal usage limits, like any other chat. No API credit is used.
 - **Privacy**: if your channel has a public username, anyone who finds it can watch the videos. To keep them private, make the channel private in Telegram and set `TG_CHANNEL` to its numeric id.
