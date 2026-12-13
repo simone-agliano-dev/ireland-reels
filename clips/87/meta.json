@@ -27,6 +27,25 @@
     ],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "A singer-guitarist performs live in a cosy pub, then the camera swings across the busy, Christmas-lit bar with pints in the foreground.",
+    "place": "Dublin pub with live music",
+    "scene": [
+      "pub",
+      "event",
+      "people"
+    ],
+    "topics": [
+      "pub culture",
+      "live music",
+      "nightlife",
+      "Christmas season"
+    ],
+    "mood": "cosy",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Steady and well lit on the singer for the first half; fast blurry pan mid-clip; last part a static bar shot.",
+    "hook_score": 3
+  },
   "used_in_reel": null
 }

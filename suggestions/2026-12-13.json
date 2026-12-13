@@ -1,0 +1,110 @@
+{
+  "created_at": "2026-12-13T09:55:00+00:00",
+  "reels": [
+    {
+      "title": "Live music in a Dublin pub in December",
+      "clips": [
+        {
+          "message_id": 87,
+          "start_s": 1.0,
+          "end_s": 4.5
+        },
+        {
+          "message_id": 88,
+          "start_s": 10.5,
+          "end_s": 12.5
+        },
+        {
+          "message_id": 17,
+          "start_s": 1.0,
+          "end_s": 4.0
+        },
+        {
+          "message_id": 35,
+          "start_s": 2.0,
+          "end_s": 6.0
+        },
+        {
+          "message_id": 89,
+          "start_s": 3.8,
+          "end_s": 5.0
+        },
+        {
+          "message_id": 20,
+          "start_s": 2.0,
+          "end_s": 5.0
+        },
+        {
+          "message_id": 7,
+          "start_s": 11.0,
+          "end_s": 13.5
+        },
+        {
+          "message_id": 87,
+          "start_s": 26.0,
+          "end_s": 30.0
+        }
+      ]
+    },
+    {
+      "title": "Dublin, from day to night",
+      "clips": [
+        {
+          "message_id": 81,
+          "start_s": 2.0,
+          "end_s": 4.0
+        },
+        {
+          "message_id": 83,
+          "start_s": 1.0,
+          "end_s": 4.0
+        },
+        {
+          "message_id": 65,
+          "start_s": 3.0,
+          "end_s": 6.0
+        },
+        {
+          "message_id": 64,
+          "start_s": 2.0,
+          "end_s": 6.0
+        },
+        {
+          "message_id": 82,
+          "start_s": 5.0,
+          "end_s": 8.0
+        },
+        {
+          "message_id": 34,
+          "start_s": 2.0,
+          "end_s": 6.0
+        },
+        {
+          "message_id": 81,
+          "start_s": 14.0,
+          "end_s": 18.0
+        }
+      ]
+    },
+    {
+      "title": "Irish wildlife I did not expect",
+      "clips": [
+        {
+          "message_id": 66,
+          "start_s": 1.0,
+          "end_s": 5.0
+        },
+        {
+          "message_id": 48,
+          "start_s": 0.5,
+          "end_s": 9.5
+        },
+        {
+          "message_id": 69,
+          "start_s": 2.0,
+          "end_s": 5.5
+        }
+      ]
+    }
+  ]
+}

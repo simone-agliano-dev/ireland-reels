@@ -27,6 +27,22 @@
     ],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Mostly blurry handheld moments in a pub, with one sharp close shot of the guitarist singing into the mic.",
+    "place": "Pub with live music",
+    "scene": [
+      "pub",
+      "event"
+    ],
+    "topics": [
+      "live music",
+      "pub culture"
+    ],
+    "mood": "lively",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Very shaky and blurred except a short sharp close-up of the singer around the middle (~4 s). The 'Grazie a tutti' transcript is likely a recognition error.",
+    "hook_score": 1
+  },
   "used_in_reel": null
 }

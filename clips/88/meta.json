@@ -37,6 +37,25 @@
     ],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Live acoustic set in a pub, then a pan up to Christmas garlands on the ceiling and along the crowded bar.",
+    "place": "Pub with live music (The Porterhouse sign visible)",
+    "scene": [
+      "pub",
+      "event",
+      "people"
+    ],
+    "topics": [
+      "pub culture",
+      "live music",
+      "Christmas season",
+      "nightlife"
+    ],
+    "mood": "festive",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Sharp start on the singer; shaky blurry pan in the middle; garland and bar shots are slightly soft.",
+    "hook_score": 3
+  },
   "used_in_reel": null
 }
