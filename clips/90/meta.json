@@ -1,0 +1,32 @@
+{
+  "message_id": 90,
+  "telegram_link": "https://t.me/simone_ireland_clips/90",
+  "posted_at": "2026-12-13T18:28:46+00:00",
+  "caption": "",
+  "duration_s": 14.2,
+  "width": 720,
+  "height": 1280,
+  "orientation": "vertical",
+  "has_audio": true,
+  "size_mb": 5.1,
+  "frames": [
+    "frames/frame_1.jpg",
+    "frames/frame_2.jpg",
+    "frames/frame_3.jpg",
+    "frames/frame_4.jpg"
+  ],
+  "transcript": {
+    "text": "Grazie a tutti.",
+    "language": "it",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 31.2,
+        "text": "Grazie a tutti."
+      }
+    ],
+    "model": "large-v3-turbo/it/v2"
+  },
+  "tags": null,
+  "used_in_reel": null
+}
