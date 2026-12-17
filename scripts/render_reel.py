@@ -7,6 +7,8 @@ Usage:
 The spec lists the cuts in order (clip = Telegram message id, start/end in
 seconds of that clip, optional on-screen text) and the audio pieces, played
 one after the other (optional "volume", 1.0 = as recorded). If "audio" is missing, each cut keeps its own sound.
+A cut can also be a photo (a photo message id): it is shown for end - start
+seconds with a slow zoom, and is silent unless other sound covers it.
 An optional "voice" ({"file": "reels/audio/x.m4a", "at": 0.3}) lays a recorded
 voiceover on top, starting "at" seconds in; the other sound is turned down
 ("duck", default 0.2) while the voice plays.
@@ -42,6 +44,14 @@ FONT_CANDIDATES = [
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
 ]
+
+
+IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp", ".heic"}
+ZOOM = 0.06              # photos zoom in by this much over their time on screen
+
+
+def is_image(path: Path) -> bool:
+    return path.suffix.lower() in IMAGE_SUFFIXES
 
 
 def run(cmd: list[str]) -> None:
@@ -91,9 +101,23 @@ def render_cut(src: Path, cut: dict, out: Path, workdir: Path, idx: int, font: s
         "setsar=1",
         "format=yuv420p",
     ]
+    if is_image(src):
+        # Fill the frame (2x size, so the zoom is smooth), then zoom in slowly.
+        frames = max(int(round(dur * FPS)), 1)
+        vf = [
+            f"scale={2 * W}:{2 * H}:force_original_aspect_ratio=increase:flags=lanczos",
+            f"crop={2 * W}:{2 * H}",
+            f"zoompan=z='1+{ZOOM}*on/{frames}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2'"
+            f":d={frames}:s={W}x{H}:fps={FPS}",
+            "setsar=1",
+            "format=yuv420p",
+        ]
+        inp = ["-loop", "1", "-framerate", str(FPS), "-i", str(src)]
+    else:
+        inp = ["-ss", f"{start:.3f}", "-i", str(src)]
     if cut.get("text"):
         vf += text_filters(cut["text"], dur, workdir, idx, font)
-    run(["ffmpeg", "-v", "error", "-y", "-ss", f"{start:.3f}", "-i", str(src), "-t", f"{dur:.3f}",
+    run(["ffmpeg", "-v", "error", "-y", *inp, "-t", f"{dur:.3f}",
          "-vf", ",".join(vf), "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
          "-pix_fmt", "yuv420p", "-r", str(FPS), str(out)])
     return dur
@@ -105,7 +129,12 @@ def render_audio(pieces: list[dict], paths: dict, total: float, out: Path) -> No
     for i, p in enumerate(pieces):
         s, e = float(p["start"]), float(p["end"])
         d = e - s
-        inputs += ["-i", str(paths[p["clip"]])]
+        src = paths[p["clip"]]
+        if is_image(src):
+            # A photo has no sound: use silence of the same length.
+            inputs += ["-f", "lavfi", "-t", f"{e:.3f}", "-i", "anullsrc=r=48000:cl=stereo"]
+        else:
+            inputs += ["-i", str(src)]
         chains.append(
             f"[{i}:a]atrim={s:.3f}:{e:.3f},asetpts=PTS-STARTPTS,"
             f"aformat=sample_rates=48000:channel_layouts=stereo,"
@@ -187,6 +216,8 @@ def needed_clips(spec: dict) -> list[int]:
 
 def check_trims(spec: dict, paths: dict) -> None:
     for item in spec["cuts"] + (spec.get("audio") or []):
+        if is_image(paths[item["clip"]]):
+            continue
         out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                               "-of", "csv=p=0", str(paths[item["clip"]])],
                              capture_output=True, text=True, check=True).stdout
@@ -244,7 +275,7 @@ async def main() -> int:
         tmp = Path(tmp)
         out = tmp / f"{spec_path.stem}.mp4"
         if args.clips_dir:
-            paths = {i: Path(args.clips_dir) / f"{i}.mp4" for i in ids}
+            paths = {i: next(Path(args.clips_dir).glob(f"{i}.*")) for i in ids}
             check_trims(spec, paths)
             duration = render(spec, paths, tmp, out)
             if not args.no_send:
