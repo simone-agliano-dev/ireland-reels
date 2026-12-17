@@ -39,6 +39,15 @@ jobs:
           path: ~/.cache/huggingface
           key: whisper-large-v3-turbo-v1
 
+      # Quick, and before the long video step, so cleaned voiceovers arrive first.
+      - name: Clean voiceover recordings
+        continue-on-error: true   # never block the video watcher
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION: ${{ secrets.TG_SESSION }}
+        run: python scripts/clean_voice.py
+
       - name: Pull new videos
         env:
           TG_API_ID: ${{ secrets.TG_API_ID }}
