@@ -27,6 +27,24 @@
     ],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "A singer with an acoustic guitar plays live in a dark pub, with blurry passers-by framing the shot.",
+    "place": "Pub, unknown",
+    "scene": [
+      "pub",
+      "people",
+      "event"
+    ],
+    "topics": [
+      "live music",
+      "pub culture",
+      "nightlife"
+    ],
+    "mood": "lively",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Dark and mostly blurry; only the middle seconds are sharp. Transcript is a recognition error",
+    "hook_score": 2
+  },
   "used_in_reel": null
 }

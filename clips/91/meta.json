@@ -21,6 +21,23 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "A pub building completely covered in Christmas lights with reindeer and a tree on the facade, people walking past at night.",
+    "place": "Dublin street corner (pub facade)",
+    "scene": [
+      "street",
+      "event"
+    ],
+    "topics": [
+      "Christmas in Ireland",
+      "Christmas lights",
+      "nightlife"
+    ],
+    "mood": "festive",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Steady wide shot; a passer-by walks close to the lens near the end",
+    "hook_score": 4
+  },
   "used_in_reel": null
 }

@@ -21,6 +21,23 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "A cook turns sausages and burgers on a big smoking swing grill at a Christmas market stall.",
+    "place": "Christmas market food stall",
+    "scene": [
+      "food",
+      "event"
+    ],
+    "topics": [
+      "Christmas markets",
+      "food",
+      "Christmas in Ireland"
+    ],
+    "mood": "cosy",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Short but steady, nice smoke and light; transcript empty",
+    "hook_score": 4
+  },
   "used_in_reel": null
 }

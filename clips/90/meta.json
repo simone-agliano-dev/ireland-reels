@@ -27,6 +27,24 @@
     ],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Crowded pub courtyard decorated for Christmas: a glowing harp, a Tom's Bar sign, light-up stars and football on the TVs.",
+    "place": "Toners pub (Tom's Bar), Dublin",
+    "scene": [
+      "pub",
+      "people",
+      "event"
+    ],
+    "topics": [
+      "Christmas in Ireland",
+      "pub culture",
+      "nightlife"
+    ],
+    "mood": "festive",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Handheld pan, decent night lighting; audio transcript is a recognition error",
+    "hook_score": 4
+  },
   "used_in_reel": null
 }

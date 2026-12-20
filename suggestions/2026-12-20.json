@@ -1,0 +1,65 @@
+{
+  "created_at": "2026-12-20T10:00:00+00:00",
+  "reels": [
+    {
+      "title": "Dublin's Christmas lights, 5 days to go",
+      "clips": [
+        {
+          "message_id": 92,
+          "start_s": 0.5,
+          "end_s": 3.5
+        },
+        {
+          "message_id": 91,
+          "start_s": 1.0,
+          "end_s": 4.5
+        },
+        {
+          "message_id": 93,
+          "start_s": 2.0,
+          "end_s": 6.5
+        },
+        {
+          "message_id": 94,
+          "start_s": 0.3,
+          "end_s": 3.8
+        },
+        {
+          "message_id": 90,
+          "start_s": 1.5,
+          "end_s": 4.0
+        },
+        {
+          "message_id": 90,
+          "start_s": 10.0,
+          "end_s": 13.0
+        }
+      ]
+    },
+    {
+      "title": "December in Ireland and the beer garden is still full",
+      "clips": [
+        {
+          "message_id": 99,
+          "start_s": 0.5,
+          "end_s": 3.5
+        },
+        {
+          "message_id": 6,
+          "start_s": 1.0,
+          "end_s": 3.5
+        },
+        {
+          "message_id": 100,
+          "start_s": 2.5,
+          "end_s": 5.0
+        },
+        {
+          "message_id": 98,
+          "start_s": 3.8,
+          "end_s": 5.2
+        }
+      ]
+    }
+  ]
+}

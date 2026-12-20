@@ -21,6 +21,24 @@
     "segments": [],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Twinkle Town Christmas village with a blue lit Ferris wheel at night, then a blurry crowded tram ride.",
+    "place": "Twinkle Town Christmas village, Dublin, then a Luas tram",
+    "scene": [
+      "event",
+      "street",
+      "transport"
+    ],
+    "topics": [
+      "Christmas in Ireland",
+      "Christmas markets",
+      "public transport"
+    ],
+    "mood": "festive",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "First half is good; second half on the tram is very blurry",
+    "hook_score": 3
+  },
   "used_in_reel": null
 }

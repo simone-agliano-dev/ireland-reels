@@ -27,6 +27,24 @@
     ],
     "model": "large-v3-turbo/it/v2"
   },
-  "tags": null,
+  "tags": {
+    "summary": "Busy pedestrian shopping street at night under hanging chandelier Christmas lights.",
+    "place": "Dublin city centre shopping street (likely Grafton Street)",
+    "scene": [
+      "street",
+      "shopping",
+      "people"
+    ],
+    "topics": [
+      "Christmas in Ireland",
+      "Christmas lights",
+      "Dublin city"
+    ],
+    "mood": "festive",
+    "talking_to_camera": false,
+    "usable": true,
+    "quality_notes": "Steady, well exposed night shot",
+    "hook_score": 4
+  },
   "used_in_reel": null
 }
