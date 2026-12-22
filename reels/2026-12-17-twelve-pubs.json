@@ -1,0 +1,41 @@
+{
+  "title": "The Twelve Pubs of Christmas",
+  "cuts": [
+    {"clip": 91, "start": 0.4, "end": 3.2, "text": "The 12 Pubs of Christmas"},
+    {"clip": 92, "start": 2.0, "end": 4.0},
+    {"clip": 95, "start": 0, "end": 1.6, "text": "The crew"},
+    {"clip": 90, "start": 1.6, "end": 3.6, "text": "Pub 1/12"},
+    {"clip": 15, "start": 1.8, "end": 4.0, "text": "Pub 2/12"},
+    {"clip": 4, "start": 5.0, "end": 7.0, "text": "Pub 3/12"},
+    {"clip": 3, "start": 2.4, "end": 4.4, "text": "Pub 4/12"},
+    {"clip": 97, "start": 0, "end": 1.4, "text": "Pub 5/12"},
+    {"clip": 100, "start": 2.6, "end": 4.4, "text": "Pub 6/12"},
+    {"clip": 2, "start": 7.6, "end": 9.4, "text": "Pub 7/12"},
+    {"clip": 94, "start": 1.0, "end": 2.6, "text": "Sausage pit stop"},
+    {"clip": 7, "start": 10.6, "end": 12.4, "text": "Pub 8/12"},
+    {"clip": 99, "start": 3.6, "end": 5.6, "text": "Pub 9/12"},
+    {"clip": 87, "start": 6.0, "end": 8.2, "text": "Pub 10/12"},
+    {"clip": 93, "start": 9.0, "end": 11.6, "text": "Pub ?/12... lost count"}
+  ],
+  "audio": [
+    {"clip": 91, "start": 0.4, "end": 3.2},
+    {"clip": 92, "start": 2.0, "end": 4.0},
+    {"clip": 92, "start": 4.0, "end": 5.6},
+    {"clip": 90, "start": 1.6, "end": 3.6},
+    {"clip": 15, "start": 1.8, "end": 4.0},
+    {"clip": 4, "start": 5.0, "end": 7.0},
+    {"clip": 3, "start": 2.4, "end": 4.4},
+    {"clip": 3, "start": 4.4, "end": 5.8},
+    {"clip": 100, "start": 2.6, "end": 4.4},
+    {"clip": 2, "start": 7.6, "end": 9.4},
+    {"clip": 94, "start": 1.0, "end": 2.6},
+    {"clip": 7, "start": 10.6, "end": 12.4},
+    {"clip": 99, "start": 3.6, "end": 5.6},
+    {"clip": 87, "start": 6.0, "end": 8.2},
+    {"clip": 93, "start": 9.0, "end": 11.6}
+  ],
+  "voice": {"file": "reels/audio/2026-12-17-twelve-pubs-voice.m4a", "at": 0.3},
+  "audio_note": "Each cut keeps its own sound; the two photos (95 crew selfie, 97 yellow pub) carry on the sound of the clip before them. Simone's cleaned Italian voice hook (second take, 5.25 s) plays from 0.3 s over the lit-up street opening, with the street sound turned down under it. No music: add a licensed track in Instagram or CapCut if wanted.",
+  "caption": "In Italy at Christmas you eat. In Ireland you do the Twelve Pubs: twelve pubs, one night, Christmas jumpers on. We were sharp at pub 1... by pub 10 the camera had given up. How far would you get?\n\n#twelvepubsofchristmas #12pubs #christmasinireland #dublinpubs #dublin #ireland #lifeinireland #italianinireland #pubculture",
+  "caption_it": "In Italia a Natale si mangia. In Irlanda si fanno i Twelve Pubs: dodici pub in una notte, maglione natalizio addosso. Al primo pub eravamo lucidissimi... al decimo anche la fotocamera si era arresa. Voi fino a dove arrivereste?\n\n#twelvepubsofchristmas #12pubs #nataleinirlanda #christmasinireland #dublino #dublin #irlanda #italianiinirlanda #vivereinirlanda #pubirlandesi"
+}

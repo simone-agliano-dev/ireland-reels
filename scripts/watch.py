@@ -1,6 +1,7 @@
 """Pull new videos from a Telegram channel and keep only small metadata.
 
-For every new video in the channel this script:
+For every new video in the channel this script (photos get one small JPEG and
+meta.json with "kind": "photo"):
   1. downloads it to a temporary folder,
   2. reads duration / resolution with ffprobe,
   3. saves a few small preview frames,
@@ -46,6 +47,7 @@ CLIPS_DIR = ROOT / "clips"
 STATE_FILE = ROOT / "state" / "last_message_id.json"
 
 MAX_PER_RUN = int(os.environ.get("MAX_PER_RUN", "15"))
+PHOTO_LOOKBACK = 60       # recent messages checked for photos not saved yet
 FRAMES_PER_CLIP = int(os.environ.get("FRAMES_PER_CLIP", "4"))
 FRAME_WIDTH = 480
 WHISPER_MODEL = os.environ.get("WHISPER_MODEL") or "large-v3-turbo"
@@ -73,6 +75,64 @@ def is_video(msg) -> bool:
         return True
     doc = msg.document
     return bool(doc and (doc.mime_type or "").startswith("video/"))
+
+
+def is_photo(msg) -> bool:
+    if msg.photo:
+        return True
+    doc = msg.document
+    return bool(doc and (doc.mime_type or "").startswith("image/"))
+
+
+def save_photo(path: Path, out_dir: Path) -> dict:
+    """Keep one small JPEG of a photo (like a video frame) and its size."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    subprocess.run(
+        ["ffmpeg", "-v", "error", "-y", "-i", str(path), "-frames:v", "1",
+         "-vf", f"scale={FRAME_WIDTH}:-2", "-q:v", "5", str(out_dir / "frame_1.jpg")],
+        check=True,
+    )
+    data = json.loads(subprocess.run(
+        ["ffprobe", "-v", "error", "-print_format", "json", "-show_streams", str(path)],
+        capture_output=True, text=True, check=True).stdout)
+    s = next((x for x in data.get("streams", []) if x.get("codec_type") == "video"), {})
+    w, h = s.get("width"), s.get("height")
+    orientation = None
+    if w and h:
+        orientation = "vertical" if h > w else "horizontal" if w > h else "square"
+    return {"kind": "photo", "width": w, "height": h, "orientation": orientation,
+            "size_mb": round(path.stat().st_size / 1_000_000, 1)}
+
+
+async def add_photo(client, channel, msg) -> None:
+    clip_dir = CLIPS_DIR / str(msg.id)
+    with tempfile.TemporaryDirectory() as tmp:
+        print(f"Downloading photo {msg.id} ...")
+        photo_path = Path(await msg.download_media(file=tmp))
+        info = save_photo(photo_path, clip_dir / "frames")
+    write_meta(clip_dir, {
+        "message_id": msg.id,
+        "telegram_link": message_link(channel, msg.id),
+        "posted_at": msg.date.astimezone(timezone.utc).isoformat(),
+        "caption": msg.message or "",
+        **info,
+        "frames": ["frames/frame_1.jpg"],
+        "tags": None,
+        "used_in_reel": None,
+    })
+    print(f"  saved clips/{msg.id}: photo {info['orientation']}")
+
+
+async def backfill_photos(client, channel, budget: int) -> int:
+    """Photos skipped before photo support (the last PHOTO_LOOKBACK messages)."""
+    done = 0
+    async for msg in client.iter_messages(channel, limit=PHOTO_LOOKBACK):
+        if done >= budget:
+            break
+        if is_photo(msg) and not (CLIPS_DIR / str(msg.id) / "meta.json").exists():
+            await add_photo(client, channel, msg)
+            done += 1
+    return done
 
 
 def message_link(channel, msg_id: int) -> str:
@@ -220,6 +280,8 @@ async def backfill_transcripts(client, channel, budget: int) -> int:
     # Newest first: those matter most for the next Reel ideas.
     for meta_file in sorted(CLIPS_DIR.glob("*/meta.json"), key=lambda f: -int(f.parent.name)):
         meta = json.loads(meta_file.read_text())
+        if meta.get("kind") == "photo":
+            continue
         t = meta.get("transcript")
         if t is None or (t.get("model") != TRANSCRIBER and not t.get("note")):
             pending.append((meta_file.parent, meta))
@@ -284,16 +346,22 @@ async def main() -> int:
                 processed += 1
                 print(f"  saved clips/{msg.id}: {info['duration_s']}s {info['orientation']}")
 
+            elif is_photo(msg):
+                await add_photo(client, channel, msg)
+                processed += 1
+
             # Advance past every message (videos or not) so we never re-scan it.
             last_id = msg.id
             save_last_id(last_id)
 
         if processed < MAX_PER_RUN:
+            processed += await backfill_photos(client, channel, MAX_PER_RUN - processed)
+        if processed < MAX_PER_RUN:
             backfilled = await backfill_transcripts(client, channel, MAX_PER_RUN - processed)
             if backfilled:
                 print(f"Backfilled {backfilled} transcript(s).")
 
-    print(f"Done. {processed} new video(s).")
+    print(f"Done. {processed} new video(s) or photo(s).")
     return 0
 
 
