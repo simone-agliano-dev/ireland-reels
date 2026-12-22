@@ -1,0 +1,54 @@
+name: Clean voiceover recordings
+
+# The hourly "Watch Telegram channel" run also cleans new recordings.
+# Use this when you want the cleaned audio right away: Actions >
+# "Clean voiceover recordings" > Run workflow (works from the GitHub app).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-writes
+  cancel-in-progress: false
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+
+      - run: pip install telethon==1.46.0
+
+      - name: Clean new recordings from Saved Messages
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION: ${{ secrets.TG_SESSION }}
+        run: python scripts/clean_voice.py
+
+      - name: Save progress
+        if: always()
+        run: |
+          git config user.name "telegram-watcher"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+          else
+            git commit -m "Clean voiceover recordings"
+            git pull --rebase
+            git push
+          fi
